@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Taller de los viernes</title>
+<style>
+:root{color-scheme:light;--ink:#14213D;--acc:#FCA311;--ok:#2A9D8F;--okbg:#D8F0EC;--mid:#B7791F;--midbg:#FEF0D3;--bad:#C8553D;--badbg:#FBE3DA;--sub:#5B6475;--bg:#F1F3F8;--bg2:#E3E7F1;--card:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Helvetica,"Helvetica Neue",Arial,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header .t{flex:1}
+header h1{margin:0;font-size:20px;line-height:1.1}
+header p{margin:2px 0 0;font-size:14px;color:#C9D0E0}
+header button{background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:0 12px;height:44px;font-size:15px}
+
+main{max-width:640px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,33,61,.08)}
+.card.grupal{border:2px solid var(--acc)}
+.top{display:flex;align-items:center;gap:10px}
+.top h2{margin:0;font-size:21px;flex:1;line-height:1.15}
+.top h2 small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+.cnt{font-size:13px;color:var(--sub);background:var(--bg);border-radius:20px;padding:3px 9px}
+.sw{display:flex;align-items:center;gap:8px;background:var(--bg2);border-radius:24px;padding:4px 12px 4px 4px;height:44px;font-size:15px;font-weight:700}
+.sw i{width:48px;height:32px;border-radius:16px;background:#B8BFCD;position:relative;transition:.15s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.15s}
+.sw[aria-checked=true] i{background:var(--ok)}
+.sw[aria-checked=true] i::after{left:19px}
+.card.off{background:var(--bg2);padding-block:10px}
+.card.off h2{color:var(--sub)}
+.card.off .body{display:none}
+
+.obj{margin-top:14px}
+.obj p{margin:0 0 6px;font-size:15px;line-height:1.3}
+.obj p.nuevo::after{content:"nuevo";margin-left:6px;font-size:12px;background:var(--acc);color:var(--ink);border-radius:6px;padding:1px 6px;vertical-align:2px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{height:48px;border-radius:12px;background:var(--bg);font-size:15px;font-weight:700;color:var(--sub);border:2px solid transparent}
+.seg button[data-v=s][aria-pressed=true]{background:var(--ok);color:#fff}
+.seg button[data-v=m][aria-pressed=true]{background:var(--midbg);border-color:var(--acc);color:var(--ink)}
+.seg button[data-v=c][aria-pressed=true]{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+
+.lbl{display:block;margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--sub)}
+.tempo{display:flex;align-items:center;gap:10px}
+.tempo button{width:64px;height:52px;border-radius:12px;background:var(--bg2);font-size:26px;font-weight:700}
+.tempo output{flex:1;text-align:center;font-size:30px;font-weight:700}
+.tempo output small{font-size:14px;font-weight:400;color:var(--sub)}
+.tempo output.unset{color:#A3AABA}
+.meta{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.fld{display:flex;gap:6px}
+.fld input{flex:1;height:48px;border:2px solid var(--bg2);border-radius:12px;padding:0 12px;background:#fff}
+.fld input:focus{border-color:var(--acc);outline:0}
+.mic{width:48px;height:48px;border-radius:12px;background:var(--bg2);display:grid;place-items:center}
+.mic svg{width:22px;height:22px}
+.mic.on{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;box-shadow:0 -2px 10px rgba(20,33,61,.12);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.bar button{height:54px;border-radius:14px;background:var(--bg2);font-weight:700;font-size:15px;line-height:1.1}
+.bar .main{background:var(--acc);color:var(--ink);font-size:17px}
+@media(min-width:680px){.bar{left:50%;width:640px;transform:translateX(-50%);border-radius:16px 16px 0 0}}
+
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;z-index:20;opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+
+.dlg{position:fixed;inset:0;background:rgba(20,33,61,.55);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.dlg.open{display:flex}
+.dlg .box{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+.dlg h3{margin:0 0 6px;font-size:20px}
+.dlg p{margin:0 0 10px;color:var(--sub);font-size:14px}
+.dlg textarea{width:100%;border:2px solid var(--bg2);border-radius:12px;padding:10px;min-height:120px;line-height:1.4}
+.dlg .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dlg .row input{width:100%;height:48px;border:2px solid var(--bg2);border-radius:12px;padding:0 10px;background:#fff}
+.dlg .acts{display:flex;gap:8px;margin-top:14px}
+.dlg .acts button{flex:1;height:52px;border-radius:14px;background:var(--bg2);font-weight:700}
+.dlg .acts .main{background:var(--acc)}
+.dlg .acts .danger{background:var(--bad);color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="t"><h1 id="hTitle">Taller de los viernes</h1><p id="hSub"></p></div>
+  <button id="btnPlan" type="button">Editar plan</button>
+</header>
+
+<main id="list"></main>
+
+<div class="bar">
+  <button class="main" id="btnCopy" type="button">Copiar reporte</button>
+  <button id="btnCsv" type="button">Descargar CSV</button>
+  <button id="btnNew" type="button">Nueva clase</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dlg" id="dlgPlan" role="dialog" aria-modal="true" aria-labelledby="dpT">
+  <div class="box">
+    <h3 id="dpT">Editar plan</h3>
+    <div class="row">
+      <label><span class="lbl">Fecha</span><input id="pFecha" type="date"></label>
+      <label><span class="lbl">Canción</span><input id="pCancion" type="text"></label>
+      <label><span class="lbl">Tempo inicial</span><input id="pT0" type="number" inputmode="numeric"></label>
+      <label><span class="lbl">Tempo meta</span><input id="pMeta" type="number" inputmode="numeric"></label>
+    </div>
+    <span class="lbl">Plan · un alumno por línea, objetivos separados por " · "</span>
+    <textarea id="pPlan" rows="8" placeholder="Grupal: ronda de palmas · canción completa a 75"></textarea>
+    <span class="lbl">Alumnos · uno por línea: Nombre · Instrumento</span>
+    <textarea id="pAlumnos" rows="5"></textarea>
+    <p style="margin-top:8px">Las marcas de los objetivos que no cambian se conservan.</p>
+    <div class="acts"><button type="button" data-close>Cancelar</button><button type="button" class="main" id="pSave">Guardar plan</button></div>
+  </div>
+</div>
+
+<div class="dlg" id="dlgNew" role="dialog" aria-modal="true" aria-labelledby="dnT">
+  <div class="box">
+    <h3 id="dnT">¿Empezar una clase nueva?</h3>
+    <p>Se borran todas las marcas, tempos y notas de esta clase. El plan y los alumnos quedan. Si no copiaste el reporte o bajaste el CSV, hacelo antes.</p>
+    <div class="acts"><button type="button" data-close>Cancelar</button><button type="button" class="danger" id="nOk">Sí, vaciar todo</button></div>
+  </div>
+</div>
+
+<script>
+{
+const KEY='tallerViernes.v1';
+const EST={s:'salió',m:'a medias',c:'costó'};
+const DEF={
+  fecha:'2026-12-18',cancion:'Te entrego',t0:62,meta:75,
+  alumnos:[['Carolina','Batería'],['Gastón','Batería'],['Josué','Batería'],['Jeshua','Bajo'],['Mateo','Teclado']],
+  plan:{
+    Grupal:['Ronda de palmas con disociación','Bajar y subir el volumen del metrónomo','Canción completa a 75'],
+    Carolina:['Pie izquierdo del hi-hat en cada negra, bombo en 1 y 3','Hombros sueltos','Dobles con push-pull (nuevo)'],
+    'Gastón':['Ponerse al día con la canción','Bombo en 1 y en la "y" del 2','8 compases con click sin adelantarse'],
+    'Josué':['Las 4 extremidades (pie izquierdo en negras)','No cortar la mano derecha','Llegar a 75'],
+    Jeshua:['Fundamentales pegado al bombo (1 y "y" del 2)','Quintas en 2 y 4','No acelerar en los cambios'],
+    Mateo:['Ponerse al día','Cambiar F→Bb y Dm→C en la "y" del 2, junto al bajo','Mirar al profe en los acordes sorpresa']
+  },
+  reg:{}
+};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.plan)S=JSON.parse(JSON.stringify(DEF));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const R=n=>{S.reg[n]??={vino:true,o:{},tempo:null,nota:'',prox:''};S.reg[n].o??={};return S.reg[n]};
+const ddmm=f=>{const[y,m,d]=(f||'').split('-');return d?`${d}/${m}`:''};
+const ddmmyyyy=f=>{const[y,m,d]=(f||'').split('-');return d?`${d}/${m}/${y}`:''};
+const clean=t=>t.replace(/\s*\(nuevo\)\s*$/i,'');
+const isNew=t=>/\(nuevo\)\s*$/i.test(t);
+let toastT;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)};
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const micSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+
+function field(n,k,ph){
+  const v=R(n)[k]||'';
+  const mic=SR?`<button type="button" class="mic" data-mic="${esc(n)}" data-k="${k}" aria-label="Dictar ${ph.toLowerCase()}">${micSvg}</button>`:'';
+  return `<div class="fld"><input type="text" enterkeyhint="done" data-n="${esc(n)}" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph)}" aria-label="${esc(ph)} de ${esc(n)}">${mic}</div>`;
+}
+function objs(n){
+  const r=R(n);
+  return (S.plan[n]||[]).map((t,i)=>{
+    const v=r.o[t];
+    return `<div class="obj"><p class="${isNew(t)?'nuevo':''}">${esc(clean(t))}</p><div class="seg" role="group" aria-label="${esc(clean(t))}">${
+      [['s','✓ Salió'],['m','~ A medias'],['c','✗ Costó']].map(([k,l])=>`<button type="button" data-n="${esc(n)}" data-i="${i}" data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join('')
+    }</div></div>`;
+  }).join('');
+}
+function count(n){const p=S.plan[n]||[];const o=R(n).o;const k=p.filter(t=>o[t]).length;return p.length?`${k}/${p.length}`:''}
+
+function card(n,inst){
+  const r=R(n);
+  const t=r.tempo??S.t0;
+  return `<section class="card ${r.vino?'':'off'}" id="c-${esc(n)}">
+    <div class="top"><h2>${esc(n)}<small>${esc(inst)}${r.vino?'':' · no vino'}</small></h2>
+      ${r.vino&&count(n)?`<span class="cnt">${count(n)}</span>`:''}
+      <button type="button" class="sw" role="switch" aria-checked="${r.vino}" data-vino="${esc(n)}" aria-label="${esc(n)} vino"><i></i>Vino</button></div>
+    <div class="body">
+      ${objs(n)}
+      <span class="lbl">Tempo alcanzado</span>
+      <div class="tempo"><button type="button" data-tn="${esc(n)}" data-d="-2" aria-label="Bajar tempo">−</button>
+        <output class="${r.tempo==null?'unset':''}">${t} <small>bpm</small></output>
+        <button type="button" data-tn="${esc(n)}" data-d="2" aria-label="Subir tempo">+</button></div>
+      <div class="meta">${r.tempo==null?'Sin marcar · ':''}meta ${S.meta}</div>
+      <span class="lbl">Nota rápida</span>${field(n,'nota','Nota rápida')}
+      <span class="lbl">Para la próxima</span>${field(n,'prox','Para la próxima')}
+    </div></section>`;
+}
+function grupal(){
+  return `<section class="card grupal"><div class="top"><h2>Grupal<small>Todo el taller</small></h2>${count('Grupal')?`<span class="cnt">${count('Grupal')}</span>`:''}</div>
+    <div class="body">${objs('Grupal')}<span class="lbl">Nota del grupo</span>${field('Grupal','nota','Nota del grupo')}</div></section>`;
+}
+function render(){
+  $('hTitle').textContent=`${S.cancion} · ${ddmm(S.fecha)}`;
+  $('hSub').textContent=`Taller de los viernes · ${S.t0} → ${S.meta} bpm`;
+  $('list').innerHTML=grupal()+S.alumnos.map(([n,i])=>card(n,i)).join('');
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){const r=R(b.dataset.n);const t=S.plan[b.dataset.n][+b.dataset.i];r.o[t]=r.o[t]===b.dataset.v?undefined:b.dataset.v;if(!r.o[t])delete r.o[t];save();render();}
+  else if(b.dataset.vino){const r=R(b.dataset.vino);r.vino=!r.vino;save();render();}
+  else if(b.dataset.tn){const r=R(b.dataset.tn);r.tempo=Math.max(20,Math.min(300,(r.tempo??S.t0)+ +b.dataset.d));save();render();}
+  else if(b.dataset.mic)dictar(b);
+  else if(b.hasAttribute('data-close'))b.closest('.dlg').classList.remove('open');
+});
+document.addEventListener('input',e=>{const i=e.target;if(i.dataset.n&&i.dataset.k){R(i.dataset.n)[i.dataset.k]=i.value;save();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.fld input'))e.target.blur();if(e.key==='Escape')document.querySelectorAll('.dlg.open').forEach(d=>d.classList.remove('open'))});
+
+let rec=null;
+function dictar(b){
+  if(rec){rec.stop();return}
+  const n=b.dataset.mic,k=b.dataset.k;
+  try{
+    rec=new SR();rec.lang='es-AR';rec.interimResults=false;rec.maxAlternatives=1;
+    b.classList.add('on');
+    rec.onresult=ev=>{const txt=ev.results[0][0].transcript.trim();const r=R(n);r[k]=(r[k]?r[k].trim()+' ':'')+txt;save();
+      const inp=document.querySelector(`input[data-n="${CSS.escape(n)}"][data-k="${k}"]`);if(inp)inp.value=r[k];};
+    rec.onerror=ev=>{if(ev.error==='not-allowed')toast('Sin permiso para el micrófono');};
+    rec.onend=()=>{b.classList.remove('on');rec=null};
+    rec.start();
+  }catch(err){b.classList.remove('on');rec=null;toast('El dictado no anda en este navegador')}
+}
+
+function reporte(){
+  const L=[`Taller ${ddmm(S.fecha)} · ${S.cancion}`];
+  const g=R('Grupal');
+  const gp=(S.plan.Grupal||[]).filter(t=>g.o[t]).map(t=>`${clean(t)}: ${EST[g.o[t]]}`);
+  L.push(`Grupal: ${gp.length?gp.join(' · '):'sin marcar'}${g.nota?` … Nota: ${g.nota}`:''}`);
+  for(const[n]of S.alumnos){
+    const r=R(n);L.push('');
+    if(!r.vino){L.push(`${n} (no vino)`);continue}
+    L.push(`${n} (vino)${r.tempo!=null?` · tempo ${r.tempo}`:''}`);
+    for(const t of S.plan[n]||[])if(r.o[t])L.push(`- ${clean(t)}: ${EST[r.o[t]]}`);
+    const x=[];if(r.nota)x.push(`Nota: ${r.nota}`);if(r.prox)x.push(`Próxima: ${r.prox}`);
+    if(x.length)L.push(x.join(' | '));
+  }
+  return L.join('\n');
+}
+async function copiar(txt){
+  try{await navigator.clipboard.writeText(txt);return true}catch(e){}
+  const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok;
+}
+$('btnCopy').onclick=async()=>{toast(await copiar(reporte())?'Reporte copiado. Pegalo en el chat del taller.':'No se pudo copiar')};
+
+function csv(){
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const F=ddmmyyyy(S.fecha);
+  const rows=[['Fecha','Alumno','Vino','Qué salió','Qué costó','Tempo (bpm)','Qué trabajó','Para la próxima']];
+  const fila=(n,r,vino)=>{
+    const p=S.plan[n]||[];
+    const sal=p.filter(t=>r.o[t]==='s').map(clean);
+    const cos=[...p.filter(t=>r.o[t]==='c').map(clean),...p.filter(t=>r.o[t]==='m').map(t=>clean(t)+' (a medias)')];
+    const trab=p.filter(t=>r.o[t]).map(clean).join('; ')+(r.nota?(p.some(t=>r.o[t])?' — ':'')+r.nota:'');
+    return [F,n,vino,sal.join('; '),cos.join('; '),r.tempo??'',trab,r.prox||''];
+  };
+  rows.push(fila('Grupal',R('Grupal'),''));
+  for(const[n]of S.alumnos){const r=R(n);rows.push(r.vino?fila(n,r,'Sí'):[F,n,'No','','','','',r.prox||''])}
+  return '﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n');
+}
+$('btnCsv').onclick=()=>{
+  const blob=new Blob([csv()],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`taller-${S.fecha}.csv`;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('CSV descargado');
+};
+
+$('btnNew').onclick=()=>$('dlgNew').classList.add('open');
+$('nOk').onclick=()=>{S.reg={};save();render();$('dlgNew').classList.remove('open');scrollTo(0,0);toast('Clase nueva, todo en blanco')};
+
+$('btnPlan').onclick=()=>{
+  $('pFecha').value=S.fecha;$('pCancion').value=S.cancion;$('pT0').value=S.t0;$('pMeta').value=S.meta;
+  const names=['Grupal',...S.alumnos.map(a=>a[0])];
+  $('pPlan').value=names.map(n=>`${n}: ${(S.plan[n]||[]).join(' · ')}`).join('\n');
+  $('pAlumnos').value=S.alumnos.map(a=>a.join(' · ')).join('\n');
+  $('dlgPlan').classList.add('open');
+};
+$('pSave').onclick=()=>{
+  const al=$('pAlumnos').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[a,...b]=l.split(/\s*·\s*/);return[a.trim(),b.join(' · ').trim()]});
+  if(!al.length){toast('Falta al menos un alumno');return}
+  const plan={};
+  for(const l of $('pPlan').value.split('\n')){
+    const m=l.match(/^\s*([^:]+):\s*(.*)$/);if(!m)continue;
+    plan[m[1].trim()]=m[2].split(/\s*·\s*/).map(s=>s.trim()).filter(Boolean);
+  }
+  S.alumnos=al;S.plan=plan;
+  S.fecha=$('pFecha').value||S.fecha;S.cancion=$('pCancion').value.trim()||S.cancion;
+  S.t0=parseInt($('pT0').value)||S.t0;S.meta=parseInt($('pMeta').value)||S.meta;
+  for(const n of Object.keys(S.reg)){const r=S.reg[n];const p=plan[n]||[];for(const t of Object.keys(r.o||{}))if(!p.includes(t))delete r.o[t];}
+  save();render();$('dlgPlan').classList.remove('open');toast('Plan actualizado');
+};
+
+render();
+}
+</script>
+</body>
+</html>
